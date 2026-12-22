@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Steal Mihir's Chocolates</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD -->
+    <header id="hud" class="hidden">
+      <div class="hud-group">
+        <div class="hud-stat">
+          <span class="hud-label">Round</span>
+          <span id="hud-round" class="hud-val">1 / 3</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Score</span>
+          <span id="hud-score" class="hud-val">0</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Time</span>
+          <span id="hud-time" class="hud-val">10.0s</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Left</span>
+          <span id="hud-left" class="hud-val">0</span>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div id="hud-hearts" class="hearts" aria-label="Lives">❤️❤️❤️</div>
+        <button id="btn-sound" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">Sound: On</button>
+      </div>
+    </header>
+
+    <!-- Main Game Stage -->
+    <main id="stage">
+      <!-- Mihir Zone (Top) -->
+      <section id="mihi-zone">
+        <div id="mihi-bubble" class="speech-bubble">
+          <span id="mihi-bubble-text">Scrolling phone...</span>
+        </div>
+        <div id="mihi-avatar-wrap" class="avatar-wrap state-phone">
+          <img id="mihi-img" class="char-img hidden" alt="Mihir" />
+          <div id="mihi-fallback" class="char-fallback">
+            <div class="fallback-emoji" id="mihi-emoji">📱😌</div>
+            <div class="fallback-name">MIHIR</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table Zone (Middle) -->
+      <section id="table-zone">
+        <div id="table-surface">
+          <div id="chocolates-grid"></div>
+        </div>
+        <div id="stolen-zoom" class="hidden">
+          <img id="zoom-base" src="" alt="" />
+          <img id="zoom-mod" class="hidden" src="" alt="" />
+          <div id="zoom-caption">Plain Chocolate</div>
+        </div>
+        <div id="floating-layer"></div>
+      </section>
+
+      <!-- Meghana Zone (Bottom) -->
+      <section id="meghna-zone">
+        <div id="meghna-avatar-wrap" class="avatar-wrap">
+          <img id="meghna-img" class="char-img hidden" alt="Meghana" />
+          <div id="meghna-fallback" class="char-fallback">
+            <div class="fallback-emoji" id="meghna-emoji">😇</div>
+            <div class="fallback-name">MEGHANA</div>
+          </div>
+          <div id="meghna-fx"></div>
+        </div>
+        <div id="meghna-status" class="status-pill">Acting innocent 😇</div>
+      </section>
+
+      <!-- Caught in 4K Stamp Overlay -->
+      <div id="caught-stamp" class="hidden">
+        <div class="stamp-box">CAUGHT IN 4K</div>
+        <div id="caught-quote" class="stamp-quote"></div>
+      </div>
+
+      <!-- Top-Right Flashing Countdown Circle -->
+      <div id="hazard-countdown" class="hidden">3</div>
+    </main>
+
+    <!-- Title Screen Overlay -->
+    <div id="screen-title" class="overlay">
+      <div class="modal-card">
+        <h1>Steal Mihir's Chocolates</h1>
+        <p class="subtitle">Mihir is distracted. Meghana has to steal chocolates from the table without getting caught.</p>
+
+        <ul class="rules-list">
+          <li><strong>Hold to steal</strong> — Press and hold a wrapped chocolate to grab it. Release before Mihir looks up.</li>
+          <li><strong>Mystery wrappers</strong> — Every chocolate looks the same until Meghana steals it.</li>
+          <li><strong>Modifiers can expose you</strong> — Spicy, nuts, raisins, or toothpaste cause a reaction after a short countdown, and Mihir catches Meghana.</li>
+        </ul>
+
+        <button id="btn-start" class="primary-btn">Start Heist</button>
+      </div>
+    </div>
+
+    <!-- Round Clear Overlay -->
+    <div id="screen-round" class="overlay hidden">
+      <div class="modal-card">
+        <h2 id="round-clear-title">Round Cleared</h2>
+        <p id="round-clear-msg">Mihir suspects nothing. Next round he checks faster.</p>
+        <div class="stat-row">
+          <div><span class="stat-label">Score</span><strong id="round-score">0</strong></div>
+          <div><span class="stat-label">Hearts</span><strong id="round-hearts">❤️❤️❤️</strong></div>
+        </div>
+        <button id="btn-next-round" class="primary-btn">Next Round</button>
+      </div>
+    </div>
+
+    <!-- Game Over / Victory Overlay -->
+    <div id="screen-end" class="overlay hidden">
+      <div class="modal-card">
+        <h2 id="end-title">Caught in 4K</h2>
+        <p id="end-rank" class="rank-pill">Rank: Amateur Snack Thief</p>
+        <p id="end-best-badge" class="best-badge hidden">New Personal Best! 🏆</p>
+        <p id="end-msg" class="subtitle"></p>
+        <div class="stat-row">
+          <div><span class="stat-label">Final Score</span><strong id="end-score">0</strong></div>
+          <div><span class="stat-label">Stolen</span><strong id="end-stolen">0</strong></div>
+          <div><span class="stat-label">Personal Best</span><strong id="end-best">0</strong></div>
+        </div>
+        <button id="btn-restart" class="primary-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
