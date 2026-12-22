@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cvwn4lpo0r551"]
+
+[ext_resource type="Script" uid="uid://dgutarxj478jn" path="res://main.gd" id="1_ig7tw"]
+
+[node name="Main" type="Node2D" unique_id=414071573]
+script = ExtResource("1_ig7tw")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1730074428]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.43137255, 0.2784314, 0.16862746, 1)
+
+[node name="Choco1" type="Button" parent="." unique_id=487118731]
+offset_left = 220.0
+offset_top = 320.0
+offset_right = 400.0
+offset_bottom = 460.0
+
+[node name="Choco2" type="Button" parent="." unique_id=1718368743]
+offset_left = 486.0
+offset_top = 320.0
+offset_right = 666.0
+offset_bottom = 460.0
+
+[node name="Choco3" type="Button" parent="." unique_id=751716949]
+offset_left = 752.0
+offset_top = 320.0
+offset_right = 932.0
+offset_bottom = 460.0
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=792013150]
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 80.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 32
+
+[node name="LivesLabel" type="Label" parent="." unique_id=722091682]
+offset_left = 860.0
+offset_top = 30.0
+offset_right = 900.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 32
+
+[node name="StatusLabel" type="Label" parent="." unique_id=1615393365]
+offset_left = 250.0
+offset_top = 140.0
+offset_right = 500.0
+offset_bottom = 240.0
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
